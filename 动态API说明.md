@@ -215,7 +215,7 @@
 ## 群成员信息
 > `GroupMemberInfo`
 * **Group** `长整型(int64)` 群号
-* **QQ** `长整数型(int64)` QQ号
+* **QQ** `长整型(long)` QQ号
 * **Name** `文本型(text)` QQ昵称
 * **Card** `文本型(text)` 群名片
 * **Gender** `整数型(int)` 性别,0/男性 1/女性
@@ -232,7 +232,7 @@
 
 ## 陌生人信息
 > `StrangerInfo`
-* **QQ** `长整数型(int64)` QQ号
+* **QQ** `长整型(long)` QQ号
 * **Name** `文本型(text)` QQ昵称
 * **Gender** `整数型(int)` 性别,0/男性 1/女性 255/未知
 * **Old** `整数型(int)` 年龄
@@ -247,13 +247,13 @@
 
 ## 匿名信息
 > `AnonymousInfo`
-* **AID** `长整数型(int64)` 匿名用户的标识
+* **AID** `长整型(long)` 匿名用户的标识
 * **Code** `文本型(text)` 匿名用户的代号,如"大力鬼王"
 * **Token** `文本型(text)` 匿名用户的Token
 
 ## 群文件信息
 > `FileInfo`
-* **Size** `长整数型(int64)` 文件大小,单位B
+* **Size** `长整型(long)` 文件大小,单位B
 * **Busid** `整数型(int)` 文件的Busid
 * **Name** `文本型(text)` 文件名
 * **ID** `文本型(text)` 文件ID
@@ -266,3 +266,8 @@
 * **size** `整数型(int)` 图片文件大小,单位b
 * **url** `文本型(text)` 图片的网络下载地址
 * **addtime** `整数型(int)` 图片上传至腾讯服务器的时间
+
+## 群列表信息
+> `GroupListInfo`
+* **Group** `长整型(long)` 群号
+* **Name** `文本型(text)` 群名称
