@@ -196,6 +196,35 @@
 > **Group** `长整型(long)` 目标讨论组号
 
 ## 例子
+
+* 消息参数(Msg)拼接方法，做到图文并发：
+``` 
+[
+    {
+        "Type":-3,
+        "Skn1":0
+    },
+    {
+        "Type":1,
+        "Group":12345678,
+        "Msg":"测试图文并发I",
+        "Send":1
+    },
+    {
+        "Type":-1,
+        "URL":"http://www.baidu.com/img/baidu_jgylogo3.gif"
+    },
+    {
+        "Type":1,
+        "Msg":"测试图文并发II"
+    }
+]
+```
+最后效果：
+
+测试图文并发I![](http://www.baidu.com/img/baidu_jgylogo3.gif)测试图文并发II
+
+
 * **处理单条数据**
 ``` 
 $Arr = array(
@@ -207,6 +236,7 @@ $json = json_encode($Arr);
 echo $json;
 ```
 执行结果：发送一条内容为$Msg的消息给$QQ
+
 
 * **处理多条数据**
 ```
@@ -236,35 +266,11 @@ $json = json_encode($Arr);
 echo $json;
 ```
 
+执行结果为:
+1. 发送一条"这是第一条信息"的消息
+2. 对目标群的某个人设置新名片
+3. 发送一条"这是第2条信息,这是第3条信息,将会与第二条信息进行拼接"的信息
 
-
-
-* 消息参数(Msg)拼接方法，做到图文并发：
-``` 
-[
-    {
-        "Type":-3,
-        "Skn1":0
-    },
-    {
-        "Type":1,
-        "Group":12345678,
-        "Msg":"测试图文并发I",
-        "Send":1
-    },
-    {
-        "Type":-1,
-        "URL":"http://www.baidu.com/img/baidu_jgylogo3.gif"
-    },
-    {
-        "Type":1,
-        "Msg":"测试图文并发II"
-    }
-]
-```
-最后效果：
-
-测试图文并发I![](http://www.baidu.com/img/baidu_jgylogo3.gif)测试图文并发II
 
 > 需要注意的是：
 * 建议拼接消息时，不要再次加入`Group`,`QQ`等成员以免发错QQ/群/讨论组
