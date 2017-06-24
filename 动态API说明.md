@@ -73,7 +73,7 @@
 ### [取CsrfToken] `getCsrfToken()` ---> CsrfToken [整数型(int)]
 * **使用需赋予插件`敏感`权限`[20]`**
 
-### [取群成员信息] `getGroupMemberInfo($Group,$QQ,$UseCache=true)` ---> 群成员信息数据 [群成员信息(GroupMemberInfo)]
+### [取群成员信息] `getGroupMemberInfo($Group,$QQ,$UseCache=true)` ---> 群成员信息数据 [[群成员信息(GroupMemberInfo)](#%E7%BE%A4%E6%88%90%E5%91%98%E4%BF%A1%E6%81%AF)]
 * **使用需赋予插件权限`[130]`**
 > **Group** `长整型(long)` 被查询的对象所在的群号
 
@@ -81,19 +81,19 @@
 
 > **UseCache`(可空)`** `逻辑型(bit)` 是否使用缓存，真/使用 假/不使用，默认为真
 
-### [取陌生人信息] `getStrangerInfo($QQ,$UseCache=true)` ---> 陌生人信息数据 [陌生人信息(StrangerInfo)]
+### [取陌生人信息] `getStrangerInfo($QQ,$UseCache=true)` ---> 陌生人信息数据 [[陌生人信息(StrangerInfo)](#%E9%99%8C%E7%94%9F%E4%BA%BA%E4%BF%A1%E6%81%AF)]
 * **使用需赋予插件权限`[131]`**
 > **QQ** `长整型(long)` 被查询的对象QQ
 
 > **UseCache`(可空)`** `逻辑型(bit)` 使用缓存，真/使用 假/不使用，默认为真
 
-### [字体转换] `getFontInfo($ID)` ---> 字体信息数据 [字体信息(FontInfo)]
+### [字体转换] `getFontInfo($ID)` ---> 字体信息数据 [[字体信息(FontInfo)](#%E5%AD%97%E4%BD%93%E4%BF%A1%E6%81%AF)]
 > **ID** `整数型(int)` 字体ID，即提交给接口的参数[font]
 
-### [取匿名信息] `getAnonymousInfo($source)` ---> 匿名信息数据 [匿名信息(AnonymousInfo)]
+### [取匿名信息] `getAnonymousInfo($source)` ---> 匿名信息数据 [[匿名信息(AnonymousInfo)](#%E5%8C%BF%E5%90%8D%E4%BF%A1%E6%81%AF)]
 > **source** `文本型(text)` 未转义的匿名信息，即提交给接口的参数[fromAnonymous]
 
-### [取群文件信息] `getFileInfo($source)` ---> 文件信息数据 [群文件信息(FileInfo)]
+### [取群文件信息] `getFileInfo($source)` ---> 文件信息数据 [[群文件信息(FileInfo)](#%E7%BE%A4%E6%96%87%E4%BB%B6%E4%BF%A1%E6%81%AF)]
 > **source** `文本型(text)` 未转义的群文件信息，即提交给接口的参数[file]
 
 ### [置悬浮窗状态] `SetStatus($Data,$Unit,$Color)` ---> 数据文本[文本型(text)]
@@ -198,14 +198,14 @@
 
 > **MD5`(可空)`** `文本型(text)` 完整文件的MD5校验码，如果未传入参数值，将不检验文件
 
-### [获取图片信息] `getImageInfo($FileName)` ---> 图片信息数据 [图片信息(ImageInfo)]
+### [获取图片信息] `getImageInfo($FileName)` ---> 图片信息数据 [[图片信息(ImageInfo)](#%E5%9B%BE%E7%89%87%E4%BF%A1%E6%81%AF)]
 > **File** `文本型(text)` 图片名（不带路径），并且必须是酷Q收到的图片
 
-### [取群成员列表] `getGroupMemberList($GroupID)` ---> 群成员信息数据数组 [群成员信息(GroupMemberInfo)]
+### [取群成员列表] `getGroupMemberList($GroupID)` ---> 群成员信息数据数组 [[群成员信息(GroupMemberInfo)](#%E7%BE%A4%E6%88%90%E5%91%98%E4%BF%A1%E6%81%AF)]
 * **使用需赋予插件权限`[160]`**
 > **GroupID** `长整型(long)` 需要获取群成员的群号
 
-### [取群列表] `getGroupList()` ---> 群列表信息数据数组 [群列表信息(GroupListInfo)]
+### [取群列表] `getGroupList()` ---> 群列表信息数据数组 [[群列表信息(GroupListInfo)](#%E7%BE%A4%E5%88%97%E8%A1%A8%E4%BF%A1%E6%81%AF)]
 * **使用需赋予插件权限`[161]`**
 
 ### [取AuthCode] `getAuthCode()` ---> AuthCode [整数型(int)]
