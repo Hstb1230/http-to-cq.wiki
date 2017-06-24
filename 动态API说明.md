@@ -200,3 +200,12 @@
 
 ### [获取图片信息] `getImageInfo($FileName)` ---> 图片信息数据 [图片信息(ImageInfo)]
 > **File** `文本型(text)` 图片名（不带路径），并且必须是酷Q收到的图片
+
+### [取群成员列表] `getGroupMemberList($GroupID)` ---> 群成员信息数据数组 [群成员信息(GroupMemberInfo)]
+* **使用需赋予插件权限`[160]`**
+> **GroupID** `长整型(long)` 需要获取群成员的群号
+
+### [取群列表] `getGroupList()` ---> 群列表信息数据数组 [群列表信息(GroupListInfo)]
+* **使用需赋予插件权限`[161]`**
+
+### [取AuthCode] `getAuthCode()` ---> AuthCode [整数型(int)]
