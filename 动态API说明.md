@@ -51,3 +51,19 @@
 
 > **Format** `文本型(text)` 所需的语音文件格式，目前支持 mp3,amr,wma,m4a,spx,ogg,wav,flac
 
+### [取登录QQ] `getLoginQQ()` ---> 机器人QQ [长整数型(int64)]
+
+### [置退出群] `setGroupLeave($Group,$Dissolution=false)` ---> 状态码 [整数型(int)]
+* 敏感权限，需赋予插件相应权限.
+* 当机器人为群主时，`Dissolution`不能为`false`，否则会失败
+> **Group** `长整数型(int64)` 要退出/解散的群号
+
+> **Dissolution`(可空)`** `逻辑型(bit)` 是否解散，真/解散 假/退出，默认为假
+
+### [取Cookies] `getCookies()` ---> Cookies [文本型(text)]
+* 敏感权限，需赋予插件权限(20)
+
+### [取登录昵称] `getLoginNick()` ---> QQ昵称 [文本型(text)]
+
+### [取CsrfToken] `getCsrfToken()` ---> CsrfToken [整数型(int)]
+* 敏感权限，需赋予插件权限(20)
