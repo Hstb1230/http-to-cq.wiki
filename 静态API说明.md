@@ -196,21 +196,48 @@
 > **Group** `长整型(long)` 目标讨论组号
 
 ## 例子
-* 可使用Json数组传递多条需要返回的信息,如:
+* **处理单条数据**
 ``` 
-[
-    {
-        "Type":1,
-        "Group":12345678,
-        "Msg":"测试消息"
-    },
-    {
-        "Type":-3,
-        "Group":12345678
-    }
-]
+$Arr = array(
+    'Type'=>$Type,
+    'QQ'=>$QQ,
+    'Msg'=>$Msg
+    );
+$json = json_encode($Arr);
+echo $json;
 ```
-执行结果：先发送消息到讨论组[12345678]，然后退出这个讨论组
+执行结果：发送一条内容为$Msg的消息给$QQ
+
+* **处理多条数据**
+```
+$Arr1 = array(
+    'Type'=>$Type,
+    'QQ'=>$QQ,
+    'Msg'=>"这是第一条信息",
+    'Send'=>1//加入此成员代表此处发出一条信息,发送后会将消息清空一次
+    );
+$Arr2 = array(
+    'Type'=>$Type,
+    'QQ'=>$QQ,
+    'Msg'=>"这是第2条信息,"
+    );
+$Arr3 = array(
+    'Type'=>7,
+    'Group'=>$Group,
+    'QQ'=>$QQ,
+    'Name'=>"新名片"
+    );
+$Arr4 = array(
+    'Type'=>$Type,
+    'Msg'=>"这是第3条信息,将会与第二条信息进行拼接"//拼接消息时无需带上群号等参数
+    );
+$Arr = array($Arr1,$Arr2,$Arr3,$Arr4);
+$json = json_encode($Arr);
+echo $json;
+```
+
+
+
 
 * 消息参数(Msg)拼接方法，做到图文并发：
 ``` 
