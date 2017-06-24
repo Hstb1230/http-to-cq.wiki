@@ -81,16 +81,17 @@
 
 > **UseCache`(可空)`** `逻辑型(bit)` 是否使用缓存，真/使用 假/不使用，默认为真
 
-### [取陌生人信息] ```getStrangerInfo($QQ,$UseCache=true)`` ---> 陌生人信息数据 [陌生人信息(StrangerInfo)]
+### [取陌生人信息] `getStrangerInfo($QQ,$UseCache=true)` ---> 陌生人信息数据 [陌生人信息(StrangerInfo)]
+* **使用需赋予插件权限`[131]`**
 > **QQ** `长整数型(int64)` 被查询的对象QQ
 
 > **UseCache`(可空)`** `逻辑型(bit)` 使用缓存，真/使用 假/不使用，默认为真
 
-### [字体转换] `GetFontInfo($ID)` ---> 字体信息数据 [字体信息(FontInfo)]
+### [字体转换] `getFontInfo($ID)` ---> 字体信息数据 [字体信息(FontInfo)]
 > **ID** `整数型(int)` 字体ID，即提交给接口的参数[font]
 
-### [取匿名信息] `GetAnonymousInfo($source)` ---> 匿名信息数据 [匿名信息(AnonymousInfo)]
+### [取匿名信息] `getAnonymousInfo($source)` ---> 匿名信息数据 [匿名信息(AnonymousInfo)]
 > **source** `文本型(text)` 未转义的匿名信息，即提交给接口的参数[fromAnonymous]
 
-### [取群文件信息] `GetFileInfo($source)` ---> 文件信息数据 [群文件信息(FileInfo)]
+### [取群文件信息] `getFileInfo($source)` ---> 文件信息数据 [群文件信息(FileInfo)]
 > **source** `文本型(text)` 未转义的群文件信息，即提交给接口的参数[file]
