@@ -63,7 +63,7 @@
 * 返回转换格式后的语音文件名(不带路径)
 
 参数名|值类型|可选值|参数说明
--|-|-|-|-
+-|-|-|-
 `FileName`|string|| 语音文件名（不带路径）
 `Format`|string|`mp3`/`amr`/`wma`/`m4a`/`spx`/`ogg`/`wav`/`flac`| 所需的语音文件格式
 
@@ -97,26 +97,34 @@
 
 ### [取陌生人信息] `getStrangerInfo($QQ,$UseCache=true)` ---> 陌生人信息数据 [[陌生人信息(StrangerInfo)](#%E9%99%8C%E7%94%9F%E4%BA%BA%E4%BF%A1%E6%81%AF)]
 * **使用需赋予插件权限`[131]`**
-> **QQ** `long` 被查询的对象QQ
 
-> **UseCache`(可空)`** `boolean` 使用缓存，真/使用 假/不使用，默认为真
+参数名|值类型|默认值|可选值|参数说明
+-|-|-|-|-
+`QQ`|long||| 被查询的对象QQ
+`UseCache`|boolean|`true`|`false`| `使用/不使用`缓存, `true`为`使用`, `false`为`不使用`
 
 ### [字体转换] `getFontInfo($ID)` ---> 字体信息数据 [[字体信息(FontInfo)](#%E5%AD%97%E4%BD%93%E4%BF%A1%E6%81%AF)]
-> **ID** `int` 字体ID，即提交给接口的参数[font]
+参数名|值类型|参数说明
+-|-|-
+`ID`|int| 字体ID，即提交给接口的参数`font`
 
 ### [取匿名信息] `getAnonymousInfo($source)` ---> 匿名信息数据 [[匿名信息(AnonymousInfo)](#%E5%8C%BF%E5%90%8D%E4%BF%A1%E6%81%AF)]
-> **source** `string` 未转义的匿名信息，即提交给接口的参数[fromAnonymous]
+参数名|值类型|参数说明
+-|-|-
+`source`|string| 未转义的匿名信息，即提交给接口的参数`fromAnonymous`
 
 ### [取群文件信息] `getFileInfo($source)` ---> 文件信息数据 [[群文件信息(FileInfo)](#%E7%BE%A4%E6%96%87%E4%BB%B6%E4%BF%A1%E6%81%AF)]
-> **source** `string` 未转义的群文件信息，即提交给接口的参数[file]
+参数名|值类型|参数说明
+-|-|-
+`source`|string| 未转义的群文件信息，即提交给接口的参数`file`
 
 ### [置悬浮窗状态] `SetStatus($Data,$Unit,$Color)` ---> 数据文本[string]
 * 此函数的返回值无任何作用
-> **Data** `string` 要显示的数据文本，建议不要太长
-
-> **Unit** `string`数据单位，紧跟数据文本之后显示
-
-> **Color** `int` 悬浮窗显示的颜色，1/绿 2/橙 3/红 4/深红 5/黑 6/灰
+参数名|值类型|可选值|参数说明
+-|-|-|-
+`Data`|string|| 要显示的数据文本, 建议不要太长
+`Unit`|string|| 数据单位, 紧跟数据文本之后显示
+`Color`|int|`1`-`6`| 悬浮窗显示的颜色, `1`为`绿`, `2`为`橙`, `3`为`红`, `4`为`深红`, `5`为`黑`, `6`为`灰`
 
 ### [置成员移除] `setGroupKick($Group,$QQ,$RefuseJoin=false)` ---> 状态码[int]
 * **使用需赋予插件权限`[120]`**
