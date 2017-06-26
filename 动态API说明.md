@@ -188,56 +188,63 @@
 
 ### [置群添加请求] `setGroupAddRequest($responseFlag,$subtype,$type,$Msg=null)` ---> 状态码[int]
 * **使用需赋予插件权限`[151]`**
-> **responseFlag** `string	` 反馈标识,即提交给接口的参数[responseFlag]
 
-> **subtype** `int` 处理类型，1/群添加 2/群邀请
-
-> **type** `int` 处理结果，1/通过 2/拒绝
-
-> **Msg`(可空)`** `string` 理由，仅拒绝时有效
+参数名|值类型|默认值|可选值|参数说明
+-|-|-|-|-
+`responseFlag`|string||| 反馈标识, 即提交给接口的参数`responseFlag`
+`subtype`|int`||`1`/`2`| 处理类型, `1`为`群添加`, `2`为`群邀请`
+`type`|int||`1`/`2`| `通过/拒绝`请求, `1`为`通过`, `2`为`拒绝`
+`Msg`|string|`null`|| 拒绝理由，仅拒绝时有效
 
 ### [置匿名成员禁言] `setGroupAnonymousBan($Group,$Anonymous,$Time=0)` ---> 状态码[int]
 * **使用需赋予插件权限`[124]`**
-> **Group** `long` 被操作对象所在的群号
 
-> **Anonymous** `string` 未转义的匿名信息，即提交给接口的参数[fromAnonymous]
-
-> **Time`(可空)`** `int` 禁言时间（单位:秒），不支持解禁
+参数名|值类型|参数说明
+-|-|-
+`Group`|long| 被操作对象所在的群号
+`Anonymous`|string| 未转义的匿名信息，即提交给接口的参数`fromAnonymous`
+`Time`|int| 禁言时间(单位:秒)，不支持解禁
 
 ### [置好友添加请求] `setFriendAddRequest($responseFlag,$Type,$Name=null)` ---> 状态码[int]
 * **使用需赋予插件权限`[150]`**
-> **responseFlag** `string	` 处理标识，即提交给接口的参数[responseFlag]
 
-> **Type** `int` 处理结果，1/通过 2/拒绝
-
-> **Name`(可空)`** `string` 备注，仅通过时有效，默认为空
+参数名|值类型|默认值|可选值|参数说明
+-|-|-|-|-
+`responseFlag`|string||| 处理标识，即提交给接口的参数`responseFlag`
+`Type`|int||`1`/`2`| `通过/拒绝`请求，`1`为`通过`，`2`为`拒绝`
+`Name`|string|`null`|| 备注，仅通过时有效
 
 ### [置群成员专属头衔] `setGroupSpecialTitle($Group,$QQ,$Tip=null,$Time=0)` ---> 状态码[int]
 * **使用需赋予插件权限`[128]`**
 * 需群主权限
-> **Group** `long` 被操作对象所在的群号
 
-> **QQ** `long` 被操作对象的QQ号
-
-> **Tip`(可空)`** `string` 要设置的专属头衔，参数值为空时将删除头衔，默认为空
-
-> **Time`(可空)`** `int` 专属头衔有效期（单位为秒），如果永久有效，这里填写-1
+参数名|值类型|默认值|参数说明
+-|-|-|-
+`Group`|long|| 被操作对象所在的群号
+`QQ`|long|| 被操作对象的QQ号
+`Tip`|string|`null`| 要设置的专属头衔，`null`为`删除头衔`
+`Time`|int|| 专属头衔有效期(单位为秒)，`-1`为`永久有效`
 
 ### [下载文件] `downFile($URL,$Name=null,$Type=1,$MD5=null)` ---> 文件相对路径 [string]
-> **URL** `string` 文件的网络地址
 
-> **Name`(可空)`** `string` 下载后保存的文件名（含文件格式名），如果未传入参数值,将使用md5值
-
-> **Type`(可空)`** `int` 文件类型，1/图片 2/语音，默认为1
-
-> **MD5`(可空)`** `string` 完整文件的MD5校验码，如果未传入参数值，将不检验文件
+参数名|值类型|默认值|可选值|参数说明
+-|-|-|-|-
+`URL`|string||| 文件的网络地址
+`Name`|string|`md5值`|| 下载后保存的文件名（含文件格式名），未传入值时使用文件md5值
+`Type`|int|`1`|`2`| 文件类型，`1`为`图片`，`2`为`语音`
+`MD5`|string||| 完整文件的MD5校验码，未传入参数值时不检验文件完整性
 
 ### [获取图片信息] `getImageInfo($FileName)` ---> 图片信息数据 [[图片信息(ImageInfo)](#%E5%9B%BE%E7%89%87%E4%BF%A1%E6%81%AF)]
-> **File** `string` 图片名（不带路径），并且必须是酷Q收到的图片
+参数名|值类型|参数说明
+-|-|-
+`File`|string| 图片名(不带路径)，并且必须是酷Q收到的图片(即CQ码中的值)
 
 ### [取群成员列表] `getGroupMemberList($GroupID)` ---> 群成员信息数据数组 [[群成员信息(GroupMemberInfo)](#%E7%BE%A4%E6%88%90%E5%91%98%E4%BF%A1%E6%81%AF)]
 * **使用需赋予插件权限`[160]`**
-> **GroupID** `long` 需要获取群成员的群号
+
+参数名|值类型|参数说明
+-|-|-
+`GroupID`|long| 需要获取群成员的群号
 
 ### [取群列表] `getGroupList()` ---> 群列表信息数据数组 [[群列表信息(GroupListInfo)](#%E7%BE%A4%E5%88%97%E8%A1%A8%E4%BF%A1%E6%81%AF)]
 * **使用需赋予插件权限`[161]`**
@@ -248,60 +255,81 @@
 
 ## 群成员信息
 > `GroupMemberInfo`
-* **Group** `长整型(int64)` 群号
-* **QQ** `long` QQ号
-* **Name** `string` QQ昵称
-* **Card** `string` 群名片
-* **Gender** `int` 性别,0/男性 1/女性
-* **Old** `int` 年龄
-* **City** `string` 地区或城市
-* **JoinTime** `int` 加群时间(时间戳)
-* **LastTime** `int` 最后发言时间(时间戳)
-* **Power** `int` 管理权限,1/成员 2/管理员 3/群主
-* **Tip** `string` 专属头衔
-* **Level** `string` 成员所处等级名称
-* **InBlackList** `int` 是否为不良记录成员,0/不是 1/是
-* **AllowChangeCard** `int` 允许修改名片,0/不允许 1/允许
-* **TipExpireTime** `int` 专属头衔过期时间(时间戳)
+
+成员名|类型|说明
+-|-|-
+`Group`|long| 群号
+`QQ`|long| QQ号
+`Name`|string| QQ昵称
+`Card`|string| 群名片
+`Gender`|int| 性别，`0`为`男`，`1`为`女`
+`Old`|int| 年龄
+`City`|string| 地区或城市
+`JoinTime`|int| 加群时间(时间戳)
+`LastTime`|int| 最后发言时间(时间戳)
+`Power`|int| 管理权限，`1`为`成员`，`2`为`管理员`，`3`为`群主`
+`Tip`|string| 专属头衔
+`Level`|string| 成员所处等级名称
+`InBlackList`|int| `是/不是`不良记录成员，`0`为`不是`，`1`为`是`
+`AllowChangeCard`|int| `允许/不允许`修改名片，`0`为`不允许`，`1`为`允许`
+`TipExpireTime`|int| 专属头衔过期时间(时间戳)
 
 ## 陌生人信息
 > `StrangerInfo`
-* **QQ** `long` QQ号
-* **Name** `string` QQ昵称
-* **Gender** `int` 性别,0/男性 1/女性 255/未知
-* **Old** `int` 年龄
+
+成员名|类型|说明
+-|-|-
+`QQ`|long| QQ号
+`Name`|string| QQ昵称
+`Gender`|int| 性别，`0`为`男`，`1`为`女`，`255`为`未知`
+`Old`|int| 年龄
 
 ## 字体信息
 > `FontInfo`
-* **Name** `string` 字体名称
-* **Number** `int` 字体字号
-* **Color** `int` 字体颜色
-* **Style** `int` 字体样式,粗体：1 斜体：2 下划线：4
-* **Bubble** `int` 气泡
+
+成员名|类型|说明
+-|-|-
+`Name`|string| 字体名称
+`Number`|int| 字体字号
+`Color`|int| 字体颜色
+`Style`|int| 字体样式，`1`为`粗体`，`2`为`斜体`，`4`为`下划线`
+`Bubble`|int| 气泡
 
 ## 匿名信息
 > `AnonymousInfo`
-* **AID** `long` 匿名用户的标识
-* **Code** `string` 匿名用户的代号,如"大力鬼王"
-* **Token** `string` 匿名用户的Token
+
+成员名|类型|说明
+-|-|-
+`AID`|long| 匿名用户的标识
+`Code`|string| 匿名用户的代号，如`大力鬼王`
+`Token`|string| 匿名用户的`Token`，可用于`禁言`操作
 
 ## 群文件信息
 > `FileInfo`
-* **Size** `long` 文件大小,单位B
-* **Busid** `int` 文件的Busid
-* **Name** `string` 文件名
-* **ID** `string` 文件ID
+
+成员名|类型|说明
+-|-|-
+`Size`|long| 文件大小，单位：`B`
+`Busid`|int| 文件的Busid
+`Name`|string| 文件名
+`ID`|string| 文件ID
 
 ## 图片信息
 > `ImageInfo`
-* **md5** `string` 图片文件的md5值
-* **width** `int` 图片宽度
-* **height** `int` 图片高度
-* **size** `int` 图片文件大小,单位b
-* **url** `string` 图片的网络下载地址
-* **addtime** `int` 图片上传至腾讯服务器的时间
+
+成员名|类型|说明
+-|-|-
+`md5`|string| 图片文件的`md5值`
+`width`|int| 图片宽度
+`height`|int| 图片高度
+`size`|int| 图片文件大小,单位:`B`
+`url`|string| 图片的网络下载地址
+`addtime`|int| 图片上传至腾讯服务器的时间
 
 ## 群列表信息
 > `GroupListInfo`
-* **Group** `long` 群号
-* **Name** `string` 群名称
+
+成员名|类型|说明
+-|-|-
+`Group`|long| 群号
+`Name`|string| 群名称
