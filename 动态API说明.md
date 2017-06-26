@@ -10,7 +10,7 @@
 
 > 说明:
 
-* 若无注明，调用函数后只返回状态码(`0`为成功), 关于状态码的详细说明请见 [http://d.cqp.me/Pro/%E5%BC%80%E5%8F%91/Error](http://d.cqp.me/Pro/%E5%BC%80%E5%8F%91/Error)
+* 若无注明，调用函数后只返回状态码(`0`为成功), 关于状态码的详细说明请见 [http://d.cqp.me/Pro/开发/Error](http://d.cqp.me/Pro/%E5%BC%80%E5%8F%91/Error)
 
 * 描述格式:
 ### [函数用途] `函数名(参数名,,)` ---> 返回参数 [数据类型]
@@ -129,51 +129,62 @@
 
 ### [置成员移除] `setGroupKick($Group,$QQ,$RefuseJoin=false)` ---> 状态码[int]
 * **使用需赋予插件权限`[120]`**
-> **Group** `long` 被操作的对象所在群号
 
-> **QQ** `long` 被操作对象的QQ号
-
-> **RefuseJoin`(可空)`** `boolean` 不再接受加群申请，真/确认 假/取消，即允许再次加群，默认为假
+参数名|值类型|默认值|可选值|参数说明
+-|-|-|-|-
+`Group`|long||| 被操作的对象所在群号
+`QQ`|long||| 被操作对象的QQ号
+`RefuseJoin`|boolean|`false`|`true`| `拒绝/不拒绝`再加群, `false`为`不拒绝`, `true`为`拒绝`
 
 ### [置群员禁言] `setGroupBan($Group,$QQ,$Time=0)` ---> 状态码[int]
 * **使用需赋予插件权限`[121]`**
-> **Group** `long` 被操作的对象所在群号
 
-> **QQ** `long` 被操作对象的QQ号
-
-> **Time`(可空)`** `int` 禁言时间（单位：秒），0为解除禁言，默认为0
+参数名|值类型|默认值|参数说明
+-|-|-|-
+`Group`|long|| 被操作的对象所在群号
+`QQ`|long|| 被操作对象的QQ号
+`Time`|int|`0`| 禁言时间，单位:秒，`0`为`解禁`
 
 ### [置群管理员] `setGroupAdmin($Group,$QQ,$Become=false)` ---> 状态码[int]
 * **使用需赋予插件权限`[122]`**
-> **Group** `long` 被操作的对象所在群号
 
-> **QQ** `long` 被操作对象的QQ号
-
-> **Become`(可空)`** `boolean` 设置被操作对象为管理员，真/设置 假/取消，默认为假
+参数名|值类型|默认值|可选值|参数说明
+-|-|-|-|-
+`Group`|long||| 被操作的对象所在群号
+`QQ`|long||| 被操作对象的QQ号
+`Become`|boolean|`false`|`true`| `取消/设置`管理员, `false`为`取消`, `true`为`设置`
 
 ### [置全群禁言] `setGroupWholeBan($Group,$IsGag=false)` ---> 状态码[int]
 * **使用需赋予插件权限`[123]`**
-> **Group** `long` 被操作的群
 
-> **IsGag`(可空)`** `boolean` 设置全群禁言开关，真/开启 假/关闭，默认为假
+参数名|值类型|默认值|可选值|参数说明
+-|-|-|-|-
+`Group`|long||| `开启/关闭`全群禁言的群
+`IsGag`|boolean|`false`|`true`| `开启/关闭`全群禁言, `false`为`关闭`, `true`为`开启`
 
 ### [置群匿名设置] `setGroupAnonymous($Group,$Open=false)` ---> 状态码[int]
 * **使用需赋予插件权限`[125]`**
-> **Group** `long` 被操作的群
 
-> **Open`(可空)`** `boolean` 设置群匿名开关，真/开启 假/关闭，默认为假
+参数名|值类型|默认值|可选值|参数说明
+-|-|-|-|-
+`Group`|long||| `开启/关闭`群匿名功能的群
+`Open`|boolean|`false`|`true`| `开启/关闭`群匿名功能，`true`为`开启`,  `false`为`关闭`
 
 ### [置群成员名片] `setGroupCard($Group,$QQ,$Card=null)` ---> 状态码[int]
 * **使用需赋予插件权限`[126]`**
-> **Group** `long` 被操作的对象所在群号
 
-> **QQ** `long` 被操作对象的QQ号
-
-> **Card`(可空)`** `string` 新名片，参数为空时为删除群名片，默认为空
+参数名|值类型|默认值|参数说明
+-|-|-|-
+`Group`|long|| 被操作的对象所在群号
+`QQ`|long|| 被操作对象的QQ号
+`Card`|string|`null`| 新名片，`null`为`删除群名片`
 
 ### [置讨论组退出] `setDiscussLeave($Discuss)` ---> 状态码[int]
 * **使用需赋予插件权限`[140]`**
-> **Group** `long` 要退出的讨论组号
+
+参数名|值类型|参数说明
+-|-|-
+`Group`|long| 要退出的讨论组号
 
 ### [置群添加请求] `setGroupAddRequest($responseFlag,$subtype,$type,$Msg=null)` ---> 状态码[int]
 * **使用需赋予插件权限`[151]`**
