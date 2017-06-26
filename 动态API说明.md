@@ -19,7 +19,7 @@
 参数名|值类型|默认值|可选值|参数说明
 -|-|-|-|-
 
-> 如果存在`默认值`, 则该参数可为空
+> 如果存在`默认值`，则该参数可为空
 
 ***
 
@@ -29,7 +29,7 @@
 
 参数名|值类型|参数说明
 -|-|-
-`QQ`|long| 要接收消息的QQ号
+`QQ`|long| 接收对象
 `Msg`|string| 要发送的消息内容
 
 ### [发送群信息] `sendGroupMsg($Group,$Msg)` ---> 状态码 [int]
@@ -37,7 +37,7 @@
 
 参数名|值类型|参数说明
 -|-|-
-`Group`|long| 要接收消息的QQ群号
+`Group`|long| 接收对象
 `Msg`|string| 要发送的消息内容
 
 ### [发送讨论组信息] `sendDiscussMsg($Discuss,$Msg)` ---> 状态码 [int]
@@ -45,7 +45,7 @@
 
 参数名|值类型|参数说明
 -|-|-
-`Discuss`|long| 要接收消息的讨论组号
+`Discuss`|long| 接收对象
 `Msg`|string| 要发送的消息内容
 
 ### [赞他人名片] `sendLike($QQ,$Count=1)` ---> 状态码 [int]
@@ -86,34 +86,34 @@
 ### [取CsrfToken] `getCsrfToken()` ---> CsrfToken [int]
 * **使用需赋予插件`敏感`权限`[20]`**
 
-### [取群成员信息] `getGroupMemberInfo($Group,$QQ,$UseCache=true)` ---> 群成员信息数据 [[群成员信息(GroupMemberInfo)](#%E7%BE%A4%E6%88%90%E5%91%98%E4%BF%A1%E6%81%AF)]
+### [取群成员信息] `getGroupMemberInfo($Group,$QQ,$UseCache=true)` ---> 群成员信息数据 [[GroupMemberInfo](#%E7%BE%A4%E6%88%90%E5%91%98%E4%BF%A1%E6%81%AF)]
 * **使用需赋予插件权限`[130]`**
 
 参数名|值类型|默认值|可选值|参数说明
 -|-|-|-|-
 `Group`|long||| 被查询的对象所在的群的号码
 `QQ`|long||| 被查询的对象的QQ号码
-`UseCache`|boolean|`true`|`false`| `使用/不使用`缓存, `true`为`使用`, `false`为`不使用`
+`UseCache`|boolean|`true`|`false`| `使用/不使用`缓存，`true`为`使用`，`false`为`不使用`
 
-### [取陌生人信息] `getStrangerInfo($QQ,$UseCache=true)` ---> 陌生人信息数据 [[陌生人信息(StrangerInfo)](#%E9%99%8C%E7%94%9F%E4%BA%BA%E4%BF%A1%E6%81%AF)]
+### [取陌生人信息] `getStrangerInfo($QQ,$UseCache=true)` ---> 陌生人信息数据 [[StrangerInfo](#%E9%99%8C%E7%94%9F%E4%BA%BA%E4%BF%A1%E6%81%AF)]
 * **使用需赋予插件权限`[131]`**
 
 参数名|值类型|默认值|可选值|参数说明
 -|-|-|-|-
 `QQ`|long||| 被查询的对象QQ
-`UseCache`|boolean|`true`|`false`| `使用/不使用`缓存, `true`为`使用`, `false`为`不使用`
+`UseCache`|boolean|`true`|`false`| `使用/不使用`缓存，`true`为`使用`，`false`为`不使用`
 
 ### [字体转换] `getFontInfo($ID)` ---> 字体信息数据 [[字体信息(FontInfo)](#%E5%AD%97%E4%BD%93%E4%BF%A1%E6%81%AF)]
 参数名|值类型|参数说明
 -|-|-
 `ID`|int| 字体ID，即提交给接口的参数`font`
 
-### [取匿名信息] `getAnonymousInfo($source)` ---> 匿名信息数据 [[匿名信息(AnonymousInfo)](#%E5%8C%BF%E5%90%8D%E4%BF%A1%E6%81%AF)]
+### [取匿名信息] `getAnonymousInfo($source)` ---> 匿名信息 [[AnonymousInfo](#%E5%8C%BF%E5%90%8D%E4%BF%A1%E6%81%AF)]
 参数名|值类型|参数说明
 -|-|-
 `source`|string| 未转义的匿名信息，即提交给接口的参数`fromAnonymous`
 
-### [取群文件信息] `getFileInfo($source)` ---> 文件信息数据 [[群文件信息(FileInfo)](#%E7%BE%A4%E6%96%87%E4%BB%B6%E4%BF%A1%E6%81%AF)]
+### [取群文件信息] `getFileInfo($source)` ---> 文件信息 [[FileInfo](#%E7%BE%A4%E6%96%87%E4%BB%B6%E4%BF%A1%E6%81%AF)]
 参数名|值类型|参数说明
 -|-|-
 `source`|string| 未转义的群文件信息，即提交给接口的参数`file`
@@ -123,9 +123,9 @@
 
 参数名|值类型|可选值|参数说明
 -|-|-|-
-`Data`|string|| 要显示的数据文本, 建议不要太长
-`Unit`|string|| 数据单位, 紧跟数据文本之后显示
-`Color`|int|`1`-`6`| 悬浮窗显示的颜色, `1`为`绿`, `2`为`橙`, `3`为`红`, `4`为`深红`, `5`为`黑`, `6`为`灰`
+`Data`|string|| 要显示的数据文本，建议不要太长
+`Unit`|string|| 数据单位，紧跟数据文本之后显示
+`Color`|int|`1`-`6`| 悬浮窗显示的颜色，`1`为`绿`，`2`为`橙`，`3`为`红`，`4`为`深红`，`5`为`黑`，`6`为`灰`
 
 ### [置成员移除] `setGroupKick($Group,$QQ,$RefuseJoin=false)` ---> 状态码[int]
 * **使用需赋予插件权限`[120]`**
@@ -134,7 +134,7 @@
 -|-|-|-|-
 `Group`|long||| 被操作的对象所在群号
 `QQ`|long||| 被操作对象的QQ号
-`RefuseJoin`|boolean|`false`|`true`| `拒绝/不拒绝`再加群, `false`为`不拒绝`, `true`为`拒绝`
+`RefuseJoin`|boolean|`false`|`true`| `拒绝/不拒绝`再加群，`false`为`不拒绝`，`true`为`拒绝`
 
 ### [置群员禁言] `setGroupBan($Group,$QQ,$Time=0)` ---> 状态码[int]
 * **使用需赋予插件权限`[121]`**
@@ -152,7 +152,7 @@
 -|-|-|-|-
 `Group`|long||| 被操作的对象所在群号
 `QQ`|long||| 被操作对象的QQ号
-`Become`|boolean|`false`|`true`| `取消/设置`管理员, `false`为`取消`, `true`为`设置`
+`Become`|boolean|`false`|`true`| `取消/设置`管理员，`false`为`取消`，`true`为`设置`
 
 ### [置全群禁言] `setGroupWholeBan($Group,$IsGag=false)` ---> 状态码[int]
 * **使用需赋予插件权限`[123]`**
@@ -160,7 +160,7 @@
 参数名|值类型|默认值|可选值|参数说明
 -|-|-|-|-
 `Group`|long||| `开启/关闭`全群禁言的群
-`IsGag`|boolean|`false`|`true`| `开启/关闭`全群禁言, `false`为`关闭`, `true`为`开启`
+`IsGag`|boolean|`false`|`true`| `开启/关闭`全群禁言，`false`为`关闭`，`true`为`开启`
 
 ### [置群匿名设置] `setGroupAnonymous($Group,$Open=false)` ---> 状态码[int]
 * **使用需赋予插件权限`[125]`**
@@ -168,7 +168,7 @@
 参数名|值类型|默认值|可选值|参数说明
 -|-|-|-|-
 `Group`|long||| `开启/关闭`群匿名功能的群
-`Open`|boolean|`false`|`true`| `开启/关闭`群匿名功能，`true`为`开启`,  `false`为`关闭`
+`Open`|boolean|`false`|`true`| `开启/关闭`群匿名功能，`true`为`开启`，`false`为`关闭`
 
 ### [置群成员名片] `setGroupCard($Group,$QQ,$Card=null)` ---> 状态码[int]
 * **使用需赋予插件权限`[126]`**
@@ -191,9 +191,9 @@
 
 参数名|值类型|默认值|可选值|参数说明
 -|-|-|-|-
-`responseFlag`|string||| 反馈标识, 即提交给接口的参数`responseFlag`
-`subtype`|int`||`1`/`2`| 处理类型, `1`为`群添加`, `2`为`群邀请`
-`type`|int||`1`/`2`| `通过/拒绝`请求, `1`为`通过`, `2`为`拒绝`
+`responseFlag`|string||| 反馈标识，即提交给接口的参数`responseFlag`
+`subtype`|int||`1`/`2`| 处理类型，`1`为`群添加`，`2`为`群邀请`
+`type`|int||`1`/`2`| `通过/拒绝`请求，`1`为`通过`，`2`为`拒绝`
 `Msg`|string|`null`|| 拒绝理由，仅拒绝时有效
 
 ### [置匿名成员禁言] `setGroupAnonymousBan($Group,$Anonymous,$Time=0)` ---> 状态码[int]
@@ -231,7 +231,7 @@
 -|-|-|-|-
 `URL`|string||| 文件的网络地址
 `Name`|string|`md5值`|| 下载后保存的文件名（含文件格式名），未传入值时使用文件md5值
-`Type`|int|`1`|`2`| 文件类型，`1`为`图片`，`2`为`语音`
+`Type`|int||`1`/`2`| 文件类型，`1`为`图片`，`2`为`语音`
 `MD5`|string||| 完整文件的MD5校验码，未传入参数值时不检验文件完整性
 
 ### [获取图片信息] `getImageInfo($FileName)` ---> 图片信息数据 [[图片信息(ImageInfo)](#%E5%9B%BE%E7%89%87%E4%BF%A1%E6%81%AF)]
@@ -239,14 +239,14 @@
 -|-|-
 `File`|string| 图片名(不带路径)，并且必须是酷Q收到的图片(即CQ码中的值)
 
-### [取群成员列表] `getGroupMemberList($GroupID)` ---> 群成员信息数据数组 [[群成员信息(GroupMemberInfo)](#%E7%BE%A4%E6%88%90%E5%91%98%E4%BF%A1%E6%81%AF)]
+### [取群成员列表] `getGroupMemberList($GroupID)` ---> 群成员信息数据数组 [[GroupMemberInfo](#%E7%BE%A4%E6%88%90%E5%91%98%E4%BF%A1%E6%81%AF)]
 * **使用需赋予插件权限`[160]`**
 
 参数名|值类型|参数说明
 -|-|-
 `GroupID`|long| 需要获取群成员的群号
 
-### [取群列表] `getGroupList()` ---> 群列表信息数据数组 [[群列表信息(GroupListInfo)](#%E7%BE%A4%E5%88%97%E8%A1%A8%E4%BF%A1%E6%81%AF)]
+### [取群列表] `getGroupList()` ---> 群列表信息数据数组 [[GroupListInfo](#%E7%BE%A4%E5%88%97%E8%A1%A8%E4%BF%A1%E6%81%AF)]
 * **使用需赋予插件权限`[161]`**
 
 ### [取AuthCode] `getAuthCode()` ---> AuthCode [int]
